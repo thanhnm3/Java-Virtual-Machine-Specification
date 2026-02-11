@@ -1,0 +1,5 @@
+# 6.1. Giả định: Ý nghĩa của "phải"
+
+Mô tả của mỗi lệnh luôn được đưa ra trong ngữ cảnh mã JVM thỏa mãn các ràng buộc tĩnh và cấu trúc của §4 (Định dạng class file). Trong mô tả từng lệnh JVM, ta thường nói rằng một tình huống "phải" hoặc "không được" xảy ra; ví dụ: "value2 phải có kiểu int." Các ràng buộc của §4 (Định dạng class file) đảm bảo mọi kỳ vọng đó trên thực tế sẽ được thỏa mãn. Nếu một ràng buộc ("phải" hoặc "không được") trong mô tả lệnh không được thỏa mãn lúc chạy, hành vi của JVM là không xác định.
+
+JVM kiểm tra mã JVM thỏa mãn các ràng buộc tĩnh và cấu trúc tại **thời điểm liên kết** (link time) bằng bộ xác minh class file (§4.10). Do đó, JVM chỉ thử thực thi mã từ các class file hợp lệ. Việc xác minh tại thời điểm liên kết có ưu điểm là các kiểm tra chỉ thực hiện một lần, giảm đáng kể khối lượng công việc phải làm lúc chạy. Các chiến lược triển khai khác vẫn có thể dùng, miễn là tuân thủ The Java Language Specification, Java SE 24 Edition và The Java Virtual Machine Specification, Java SE 24 Edition.

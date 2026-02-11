@@ -1,0 +1,3 @@
+# 4.4.7. Cấu trúc CONSTANT_Utf8_info
+
+Biểu diễn chuỗi hằng. Cấu trúc: tag (1), length (u2, số byte trong mảng bytes), bytes[length]. Không byte nào có giá trị 0; không byte nào trong khoảng 0xf0..0xff. Nội dung mã hóa **modified UTF-8**: code point U+0001..U+007F → 1 byte; U+0000 và U+0080..U+07FF → 2 byte; U+0800..U+FFFF → 3 byte; ký tự bổ sung (surrogate) mã hóa riêng, mỗi surrogate 3 byte (tổng 6 byte). Thứ tự byte multi-byte: big-endian. Khác UTF-8 chuẩn: null dùng 2-byte; JVM không dùng 4-byte UTF-8 chuẩn mà dùng format 2×3-byte riêng cho supplementary. length là số byte, không phải độ dài chuỗi kết quả.

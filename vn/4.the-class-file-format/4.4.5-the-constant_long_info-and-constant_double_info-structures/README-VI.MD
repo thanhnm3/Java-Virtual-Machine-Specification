@@ -1,0 +1,3 @@
+# 4.4.5. CONSTANT_Long_info và CONSTANT_Double_info
+
+Biểu diễn hằng 8-byte (long và double). Cấu trúc: tag (5 Long, 6 Double), high_bytes (u4), low_bytes (u4). **Lưu ý:** Hằng 8-byte chiếm **hai** mục trong constant_pool. Nếu Long/Double ở chỉ mục n thì mục tiếp theo dùng được ở n+2; chỉ mục n+1 phải hợp lệ nhưng không dùng được. **Long:** giá trị = ((long)high_bytes<<32)+low_bytes, big-endian. **Double:** high_bytes và low_bytes cùng biểu diễn double theo IEEE 754 binary64 (§2.3.2); quy tắc infinity/NaN tương tự Float (xem đặc tả). Đây là lý do constant_pool index hợp lệ có ngoại lệ cho long/double (§4.4).

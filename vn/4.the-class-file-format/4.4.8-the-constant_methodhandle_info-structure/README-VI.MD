@@ -1,0 +1,3 @@
+# 4.4.8. Cấu trúc CONSTANT_MethodHandle_info
+
+Biểu diễn method handle. Cấu trúc: tag (15), reference_kind (1–9, chỉ bytecode behavior §5.4.3.5), reference_index. **reference_index:** Kind 1–4 (REF_getField, getStatic, putField, putStatic) → CONSTANT_Fieldref_info. Kind 5, 8 (invokeVirtual, newInvokeSpecial) → CONSTANT_Methodref_info (method hoặc constructor). Kind 6, 7 (invokeStatic, invokeSpecial) → Methodref hoặc (từ class file 52.0) InterfaceMethodref. Kind 9 (invokeInterface) → CONSTANT_InterfaceMethodref_info. Với kind 5, 6, 7, 9 tên method không được <init> hay <clinit>; với kind 8 tên phải là <init>.

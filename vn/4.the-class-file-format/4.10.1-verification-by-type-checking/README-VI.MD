@@ -1,0 +1,3 @@
+# 4.10.1. Xác minh bằng Kiểm tra Kiểu (Verification by Type Checking)
+
+Verification by type checking dùng **stack map frame** (StackMapTable §4.7.4) để xác minh class file version ≥ 50.0. Mỗi vị trí yêu cầu frame có thông tin kiểu cho operand stack và local variable; verifier kiểm tra chuyển đổi giữa các frame và kiểm tra từng lệnh. Các mục con §4.10.1.1–§4.10.1.9 mô tả accessor cho artifact JVM, verification type system, biểu diễn lệnh, stack map frame và chuyển kiểu, type checking method abstract/native, method có code, load/store, protected member, và type checking từng nhóm lệnh. Chi tiết đặc tả gốc §4.10.1.

@@ -1,0 +1,2 @@
+Chapter 6. The Java Virtual Machine Instruction Set
+A Java Virtual Machine instruction consists of an opcode specifying the operation to be performed, followed by zero or more operands embodying values to be operated upon. This chapter gives details about the format of each Java Virtual Machine instruction and the operation it performs.

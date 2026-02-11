@@ -1,0 +1,2 @@
+2.11.9. Throwing Exceptions
+An exception is thrown programmatically using the athrow instruction. Exceptions can also be thrown by various Java Virtual Machine instructions if they detect an abnormal condition.

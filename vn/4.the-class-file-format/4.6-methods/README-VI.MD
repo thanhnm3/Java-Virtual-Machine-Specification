@@ -1,0 +1,5 @@
+# 4.6. Methods
+
+Mỗi method, kể cả instance initialization (§2.9.1) và class/interface initialization (§2.9.2), được mô tả bởi **method_info**. Không có hai method nào cùng tên và descriptor (§4.3.3).
+
+Cấu trúc: access_flags, name_index, descriptor_index, attributes_count, attributes[]. **access_flags:** Table 4.6-A (ACC_PUBLIC, PRIVATE, PROTECTED, STATIC, FINAL, SYNCHRONIZED, BRIDGE, VARARGS, NATIVE, ABSTRACT, STRICT, SYNTHETIC). Class: tối đa một trong PUBLIC/PRIVATE/PROTECTED. Interface: không PROTECTED, FINAL, SYNCHRONIZED, NATIVE; phiên bản &lt; 52.0 phải PUBLIC và ABSTRACT; ≥ 52.0 đúng một trong PUBLIC/PRIVATE. Method abstract không được PRIVATE, STATIC, FINAL, SYNCHRONIZED, NATIVE. Instance init: tối đa một PUBLIC/PRIVATE/PROTECTED; có thể VARARGS, SYNTHETIC. &lt;clinit&gt; (từ 51.0) phải có ACC_STATIC. **name_index:** Unqualified name hoặc &lt;init&gt;, &lt;clinit&gt;. **descriptor_index:** Method descriptor (§4.3.3); &lt;init&gt; phải void; &lt;clinit&gt; phải void, từ 51.0 không tham số. **attributes:** Table 4.7-C; §4.7, §4.7.1.

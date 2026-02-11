@@ -1,0 +1,7 @@
+# 3.10. Biên dịch switch
+
+Biên dịch câu lệnh switch dùng lệnh **tableswitch** và **lookupswitch**. tableswitch dùng khi các case có thể biểu diễn hiệu quả như chỉ mục vào bảng offset đích; giá trị biểu thức ngoài khoảng hợp lệ thì dùng đích default. Ví dụ chooseNear(i) với case 0,1,2 và default biên dịch: iload_1, tableswitch 0 to 2 với các nhánh 28, 30, 32, default 34; tại 28–29 iconst_0, ireturn; 30–31 iconst_1, ireturn; 32–33 iconst_2, ireturn; 34–35 iconst_m1, ireturn.
+
+Lệnh tableswitch và lookupswitch của JVM chỉ thao tác trên dữ liệu int. Vì thao tác trên byte, char, short được nâng lên int nội bộ, switch với biểu thức kiểu đó được biên dịch như kiểu int. Kiểu số khác phải thu hẹp về int để dùng trong switch.
+
+Khi các case thưa thớt, bảng của tableswitch kém hiệu quả về không gian. Có thể dùng **lookupswitch**: nó ghép các khóa int (giá trị nhãn case) với offset đích trong bảng; khi thực thi, giá trị biểu thức switch được so với các khóa; nếu khớp thì tiếp tục tại offset tương ứng; không khớp thì tới đích default. Ví dụ chooseFar(i) với case -100, 0, 100 và default: iload_1, lookupswitch 3 với -100→36, 0→38, 100→40, default→42; các nhánh tương ứng iconst_m1/iconst_0/iconst_1/iconst_m1 và ireturn. JVM quy định bảng của lookupswitch phải sắp xếp theo khóa để bản triển khai có thể dùng tìm kiếm hiệu quả hơn quét tuyến tính. Dù vậy lookupswitch phải tìm khóa khớp chứ không chỉ kiểm tra biên và chỉ mục như tableswitch; vì vậy tableswitch thường hiệu quả hơn lookupswitch khi không gian cho phép.

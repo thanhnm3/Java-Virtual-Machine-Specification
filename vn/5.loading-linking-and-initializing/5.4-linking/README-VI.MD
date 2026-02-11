@@ -1,0 +1,7 @@
+# 5.4. Liên kết (Linking)
+
+**Liên kết** class hoặc interface gồm: xác minh (verify) và chuẩn bị (prepare) class/interface đó, direct superclass, direct superinterface và (nếu là kiểu mảng) element type, khi cần. Linking còn gồm **resolution** (giải quyết) các tham chiếu tượng trưng trong class/interface, không nhất thiết cùng lúc với verify và prepare.
+
+Đặc tả cho phép triển khai linh hoạt về thời điểm diễn ra linking (và do đệ quy, cả loading), miễn giữ các tính chất: (1) class/interface được tải hoàn toàn trước khi link; (2) được verify và prepare hoàn toàn trước khi khởi tạo; (3) lỗi phát hiện khi link được ném tại điểm chương trình có hành động (trực tiếp hoặc gián tiếp) đòi hỏi link tới class/interface liên quan; (4) tham chiếu tượng trưng tới dynamically-computed constant chỉ được resolve khi lệnh ldc/ldc_w/ldc2_w tham chiếu nó được thực thi hoặc bootstrap method dùng nó làm đối số tĩnh được gọi; (5) tham chiếu tượng trưng tới dynamically-computed call site chỉ được resolve khi bootstrap method dùng nó làm đối số tĩnh được gọi.
+
+**Ví dụ:** Triển khai JVM có thể chọn chiến lược "lazy" (mỗi tham chiếu tượng trưng resolve riêng khi dùng) hoặc "eager" (resolve tất cả khi verify). Resolution có thể tiếp tục sau khi class/interface đã được khởi tạo; mọi lỗi khi resolution phải ném tại điểm chương trình dùng tham chiếu tượng trưng tới class/interface đó. Linking có thể thất bại với `OutOfMemoryError` do cấp phát cấu trúc dữ liệu mới.
